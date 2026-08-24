@@ -1,0 +1,10 @@
+outputs/run_*/
+# 배포 시연용 샘플 실행 하나만 올린다. 채점자가 「기존 실행 불러오기」로
+# 6·7·8단계를 볼 수 있어야 하는데, 클라우드에는 BigQuery 인증이 없어
+# 1~2단계를 직접 돌릴 수 없기 때문이다.
+!outputs/run_20260822_1049/
+!outputs/run_20260822_1049/**
+__pycache__/
+.streamlit/secrets.toml
+*.pyc
+.pytest_cache/

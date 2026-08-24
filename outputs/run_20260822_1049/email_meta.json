@@ -1,0 +1,30 @@
+{
+  "subject": "[월간리포트] CS 지표 리포트 2025-02 (확인 필요)",
+  "to": [
+    "report-recipient@example.com"
+  ],
+  "from": "auto-report@example.com",
+  "attachments": [
+    {
+      "filename": "report.pdf",
+      "path": "C:\\WORK\\모두의연구소\\실습\\0818데이터\\my-wiki-02-0818\\auto_report\\outputs\\run_20260822_1049\\report.pdf",
+      "size": 85317
+    },
+    {
+      "filename": "report.md",
+      "path": "C:\\WORK\\모두의연구소\\실습\\0818데이터\\my-wiki-02-0818\\auto_report\\outputs\\run_20260822_1049\\report.md",
+      "size": 19600
+    },
+    {
+      "filename": "metrics.csv",
+      "path": "C:\\WORK\\모두의연구소\\실습\\0818데이터\\my-wiki-02-0818\\auto_report\\outputs\\run_20260822_1049\\metrics.csv",
+      "size": 2326
+    },
+    {
+      "filename": "comparison.csv",
+      "path": "C:\\WORK\\모두의연구소\\실습\\0818데이터\\my-wiki-02-0818\\auto_report\\outputs\\run_20260822_1049\\comparison.csv",
+      "size": 1668
+    }
+  ],
+  "발송": "하지 않음 — 발송 확정은 화면(8단계)에서 합니다."
+}

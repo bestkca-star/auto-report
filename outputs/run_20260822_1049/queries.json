@@ -1,0 +1,84 @@
+[
+  {
+    "metric_id": "active_users_product",
+    "역할": "본체",
+    "month": "2025-02",
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS value, COUNT(*) AS sample_size\nFROM `skilful-gantry-491911-h5.project1_day1.staging_usage_history` AS usage_history\nWHERE year_month = @month AND app_login_count > 0",
+    "파라미터": {
+      "month": "2025-02"
+    }
+  },
+  {
+    "metric_id": "billed_revenue_active",
+    "역할": "본체",
+    "month": "2025-02",
+    "sql": "SELECT SUM(usage_history.billing_amount) AS value, COUNT(*) AS sample_size\nFROM `skilful-gantry-491911-h5.project1_day1.staging_usage_history` AS usage_history\nJOIN `skilful-gantry-491911-h5.data_customers.customers` AS customers\n  ON usage_history.customer_id = customers.customer_id\nWHERE usage_history.year_month = @month AND (customers.churn_date IS NULL OR PARSE_DATE('%Y-%m', usage_history.year_month) <= DATE_TRUNC(customers.churn_date, MONTH))",
+    "파라미터": {
+      "month": "2025-02"
+    }
+  },
+  {
+    "metric_id": "active_customers_contract",
+    "역할": "본체",
+    "month": "2025-02",
+    "sql": "SELECT COUNT(*) AS value, COUNT(*) AS sample_size\nFROM `skilful-gantry-491911-h5.data_customers.customers` AS customers\nWHERE join_date <= @month_start AND (churn_date IS NULL OR churn_date >= @month_start)",
+    "파라미터": {
+      "month_start": "2025-02-01"
+    }
+  },
+  {
+    "metric_id": "avg_data_usage",
+    "역할": "본체",
+    "month": "2025-02",
+    "sql": "SELECT AVG(data_gb) AS value, COUNT(*) AS sample_size\nFROM `skilful-gantry-491911-h5.project1_day1.staging_usage_history` AS usage_history\nWHERE year_month = @month",
+    "파라미터": {
+      "month": "2025-02"
+    }
+  },
+  {
+    "metric_id": "billed_revenue",
+    "역할": "본체",
+    "month": "2025-02",
+    "sql": "SELECT SUM(billing_amount) AS value, COUNT(*) AS sample_size\nFROM `skilful-gantry-491911-h5.project1_day1.staging_usage_history` AS usage_history\nWHERE year_month = @month",
+    "파라미터": {
+      "month": "2025-02"
+    }
+  },
+  {
+    "metric_id": "churn_revenue_loss",
+    "역할": "본체",
+    "month": "2025-02",
+    "sql": "SELECT SUM(usage_history.billing_amount) AS value, COUNT(*) AS sample_size\nFROM `skilful-gantry-491911-h5.project1_day1.staging_usage_history` AS usage_history\nJOIN `skilful-gantry-491911-h5.data_customers.customers` AS customers\n  ON usage_history.customer_id = customers.customer_id\nWHERE customers.churn_yn = TRUE AND customers.churn_date BETWEEN @month_start AND @month_end AND PARSE_DATE('%Y-%m', usage_history.year_month) = DATE_SUB(DATE_TRUNC(customers.churn_date, MONTH), INTERVAL 1 MONTH)",
+    "파라미터": {
+      "month_start": "2025-02-01",
+      "month_end": "2025-02-28"
+    }
+  },
+  {
+    "metric_id": "low_usage_customer_rate",
+    "역할": "분자",
+    "month": "2025-02",
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS value, COUNT(*) AS sample_size\nFROM `skilful-gantry-491911-h5.project1_day1.staging_usage_history` AS usage_history\nWHERE year_month = @month AND data_gb < 10",
+    "파라미터": {
+      "month": "2025-02"
+    }
+  },
+  {
+    "metric_id": "low_usage_customer_rate",
+    "역할": "분모",
+    "month": "2025-02",
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS value, COUNT(*) AS sample_size\nFROM `skilful-gantry-491911-h5.project1_day1.staging_usage_history` AS usage_history\nWHERE year_month = @month",
+    "파라미터": {
+      "month": "2025-02"
+    }
+  },
+  {
+    "metric_id": "avg_data_usage",
+    "역할": "본체",
+    "month": "2024-11",
+    "sql": "SELECT AVG(data_gb) AS value, COUNT(*) AS sample_size\nFROM `skilful-gantry-491911-h5.project1_day1.staging_usage_history` AS usage_history\nWHERE year_month = @month",
+    "파라미터": {
+      "month": "2024-11"
+    }
+  }
+]
